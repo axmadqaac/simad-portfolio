@@ -1,0 +1,73 @@
+/* THEME & TYPOGRAPHY */
+:root {
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #0d6efd; /* Bootstrap primary */
+  --font-body: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  /* Hero colors (light) */
+  --hero-1: #ffffff;
+  --hero-2: #eef3ff;
+  --hero-3: #e8f7ff;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --card-bg: #0f172a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #60a5fa;
+  --font-body: 'Manrope', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-heading: 'Manrope', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  /* Hero colors (dark) */
+  --hero-1: #0b1220;
+  --hero-2: #0f172a;
+  --hero-3: #111827;
+}
+
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+/* Theme-aware Bootstrap bits */
+.card { border-radius: 1rem; background: var(--card-bg); color: var(--text); }
+.navbar.bg-light { background-color: var(--card-bg) !important; }
+footer.bg-light { background-color: var(--card-bg) !important; }
+.text-muted { color: var(--muted) !important; }
+.navbar .nav-link, .navbar .navbar-brand { color: var(--text) !important; }
+
+/* ANIMATED HERO */
+.hero {
+  min-height: 60vh;
+  background: linear-gradient(120deg, var(--hero-1), var(--hero-2), var(--hero-3));
+  background-size: 200% 200%;
+  animation: heroShift 12s ease-in-out infinite;
+}
+
+@keyframes heroShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* THEME TOGGLE (small pill) */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .375rem .75rem; border: 1px solid rgba(0,0,0,.1);
+  border-radius: 999px; background: var(--card-bg); color: var(--text); cursor: pointer;
+}
+
+/* SURFACE helper for forms/boxes */
+.surface {
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+/* WhatsApp FAB */
+.whatsapp-fab { position: fixed; right: 20px; bottom: 20px; z-index: 1050; }
+.whatsapp-fab a { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1rem; border-radius:999px; background:#25D366; color:#fff; box-shadow:0 10px 20px rgba(0,0,0,.15); }
+
+a { text-decoration: none; }

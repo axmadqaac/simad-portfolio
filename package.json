@@ -1,0 +1,11 @@
+{
+  "name": "simad-portfolio",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c auto \"npm:dev --workspace server\" \"npm:dev --workspace client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
